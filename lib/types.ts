@@ -1,3 +1,4 @@
+import type { StatsToolType } from '@/ai/tools/stats/tool';
 import { z } from 'zod';
 import type { getWeather } from '../ai/tools/get-weather';
 import type { createDocument } from '../ai/tools/create-document';
@@ -8,6 +9,10 @@ import type { AppUsage } from './usage';
 
 import type { ArtifactKind } from '@/components/artifact';
 import type { Suggestion } from './db/schema';
+import type { NewsToolType } from '@/ai/tools/news/tool';
+
+// Type for Apple MCP tools - these are dynamic tools from the MCP server
+export type AppleMCPTools = Record<string, any>;
 
 export type DataPart = { type: 'append-message'; message: string };
 
@@ -29,7 +34,9 @@ export type ChatTools = {
   createDocument: createDocumentTool;
   updateDocument: updateDocumentTool;
   requestSuggestions: requestSuggestionsTool;
-};
+  publicStatsTool: StatsToolType;
+  newsSearchTool: NewsToolType;
+} & AppleMCPTools;
 
 export type CustomUIDataTypes = {
   textDelta: string;
